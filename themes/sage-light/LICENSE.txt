@@ -1,4 +1,5 @@
-Theme files (theme.json, variables.json, styles/overrides.css, readme.md): MIT License.
+Theme files (theme.json, variables.json, styles/overrides.css, readme.md):
+MIT License, Copyright (c) 2026 Deepak. Full text: LICENSE at the repository root.
 
 Bundled fonts are licensed separately under the SIL Open Font License 1.1:
 

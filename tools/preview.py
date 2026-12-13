@@ -27,7 +27,7 @@ for d in sorted((ROOT / "themes").iterdir()):
 <p style="margin:14px 0 0"><button style="background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:8px 16px;font:500 14px '{s}-sans',sans-serif">Run task</button></p>
 <div style="display:flex;gap:6px;margin-top:14px">{''.join(f'<i style="width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:{v[k]}" title="{k}"></i>' for k in ("--bg","--bg-hover","--card","--border-strong","--muted","--text","--accent"))}</div>
 </section>""")
-(ROOT / "preview.html").write_text(f"""<!doctype html><meta charset="utf-8"><title>KiroCrew light themes</title>
+(ROOT / "preview.html").write_text(f"""<!doctype html><meta charset="utf-8"><title>KiroCrew themes (light and dark)</title>
 <style>{''.join(faces)}
 body{{margin:0;padding:24px;background:#888;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;font-size:15px}}
 section{{padding:24px;border-radius:14px}}</style>

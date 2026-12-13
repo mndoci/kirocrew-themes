@@ -1,0 +1,37 @@
+{
+  "slug": "paper-dark",
+  "name": "Paper Dark",
+  "emoji": "🕯",
+  "level": 1,
+  "formatVersion": 1,
+  "codeTheme": {
+    "dark": "one-dark-pro",
+    "light": "one-dark-pro"
+  },
+  "fonts": [
+    {
+      "family": "Newsreader",
+      "file": "newsreader-400.woff2",
+      "weight": 400,
+      "role": "sans"
+    },
+    {
+      "family": "Newsreader",
+      "file": "newsreader-500.woff2",
+      "weight": 500,
+      "role": "sans"
+    },
+    {
+      "family": "Newsreader",
+      "file": "newsreader-600.woff2",
+      "weight": 600,
+      "role": "sans"
+    },
+    {
+      "family": "IBM Plex Mono",
+      "file": "ibm-plex-mono-400.woff2",
+      "weight": 400,
+      "role": "mono"
+    }
+  ]
+}

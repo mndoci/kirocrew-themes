@@ -1,0 +1,17 @@
+/* Typography only. Fonts come from theme.json; they are never set here. */
+body {
+  line-height: 1.58;
+  letter-spacing: 0em;
+  font-feature-settings: 'kern','liga';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.message-bubble {
+  line-height: 1.58;
+}
+
+.code-block {
+  line-height: 1.5;
+  letter-spacing: 0;
+}

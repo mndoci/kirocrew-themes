@@ -1,8 +1,14 @@
-"""Palette + typography source of truth for the light theme pack.
+"""Palette + typography source of truth for the theme pack (five light, five dark).
 
 Every colour is a hex string (or rgba() for the *-subtle / diff / shadow
 tokens), so KiroCrew's derivation can read --bg and --text.
 """
+
+SHADOWS_DARK = {
+    "--shadow-sm": "0 1px 2px rgba(0,0,0,.4)",
+    "--shadow-md": "0 4px 12px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.05)",
+    "--shadow-lg": "0 12px 28px rgba(0,0,0,.55)",
+}
 
 SHADOWS = {
     "--shadow-sm": "0 1px 2px rgba(0,0,0,.06)",
@@ -14,40 +20,43 @@ SHADOWS = {
 def rgba(hex_, a):
     h = hex_.lstrip("#")
     r, g, b = (int(h[i : i + 2], 16) for i in (0, 2, 4))
-    return f"rgba({r},{g},{b},{a})"
+    return f"rgba({r},{g},{b},{round(a, 3)})"
 
 
 def build(p):
     """Expand a compact palette spec into the full allowlisted variable set."""
+    dk = p.get("dark", False)
+    fg = p.get("status_fg", "#ffffff")  # label colour on solid ok/warn/danger/info/aim fills
+    sub = 1.6 if dk else 1.0  # dark surfaces need stronger tints to read
     v = {
         "--bg": p["bg"], "--bg-accent": p["bg_accent"], "--bg-elevated": p["elevated"],
         "--bg-hover": p["hover"], "--card": p["card"], "--card-fg": p["strong"],
-        "--card-hl": "rgba(0,0,0,.03)", "--panel": p["panel"], "--panel-strong": p["bg_accent"],
+        "--card-hl": ("rgba(255,255,255,.04)" if dk else "rgba(0,0,0,.03)"), "--panel": p["panel"], "--panel-strong": p["bg_accent"],
         "--chrome": p["panel"],
         "--text": p["text"], "--text-strong": p["strong"], "--muted": p["muted"],
         "--muted-strong": p["muted_strong"], "--muted-fg": p["card"],
         "--border": p["border"], "--border-strong": p["border_strong"],
         "--border-hover": p["border_hover"],
         "--accent": p["accent"], "--accent-fg": p.get("accent_fg", "#ffffff"),
-        "--accent-hover": p["accent_hover"], "--accent-subtle": rgba(p["accent"], 0.10),
-        "--accent-glow": rgba(p["accent"], 0.16), "--ring": p["accent"],
-        "--ok": p["ok"], "--ok-fg": "#ffffff", "--ok-subtle": rgba(p["ok"], 0.10),
-        "--warn": p["warn"], "--warn-fg": "#ffffff", "--warn-subtle": rgba(p["warn"], 0.10),
-        "--danger": p["danger"], "--danger-fg": "#ffffff", "--danger-subtle": rgba(p["danger"], 0.10),
-        "--info": p["info"], "--info-fg": "#ffffff",
-        "--aim": p["aim"], "--aim-fg": "#ffffff", "--aim-subtle": rgba(p["aim"], 0.10),
-        "--clarify": p["warn"], "--clarify-subtle": rgba(p["warn"], 0.06),
+        "--accent-hover": p["accent_hover"], "--accent-subtle": rgba(p["accent"], 0.1*sub),
+        "--accent-glow": rgba(p["accent"], min(0.16*sub, 1)), "--ring": p["accent"],
+        "--ok": p["ok"], "--ok-fg": fg, "--ok-subtle": rgba(p["ok"], 0.1*sub),
+        "--warn": p["warn"], "--warn-fg": fg, "--warn-subtle": rgba(p["warn"], 0.1*sub),
+        "--danger": p["danger"], "--danger-fg": fg, "--danger-subtle": rgba(p["danger"], 0.1*sub),
+        "--info": p["info"], "--info-fg": fg,
+        "--aim": p["aim"], "--aim-fg": fg, "--aim-subtle": rgba(p["aim"], 0.1*sub),
+        "--clarify": p["warn"], "--clarify-subtle": rgba(p["warn"], 0.06*sub),
         "--json-key": p["json"][0], "--json-str": p["json"][1],
         "--json-num": p["json"][2], "--json-bool": p["json"][3],
-        "--diff-add": rgba(p["ok"], 0.12), "--diff-add-text": p["ok"],
-        "--diff-del": rgba(p["danger"], 0.12), "--diff-del-text": p["danger"],
-        "--diff-hunk": rgba(p["accent"], 0.10), "--diff-hunk-text": p["strong"],
+        "--diff-add": rgba(p["ok"], 0.12*sub), "--diff-add-text": p["ok"],
+        "--diff-del": rgba(p["danger"], 0.12*sub), "--diff-del-text": p["danger"],
+        "--diff-hunk": rgba(p["accent"], 0.1*sub), "--diff-hunk-text": p["strong"],
         "--diff-meta-text": p["strong"],
         "--term-magenta": p["aim"], "--term-cyan": p["info"],
         "--term-bg": p["card"], "--term-fg": p["text"], "--term-cursor": p["accent"],
-        "--term-selection": rgba(p["accent"], 0.18),
+        "--term-selection": rgba(p["accent"], 0.18*sub),
     }
-    v.update(SHADOWS)
+    v.update(SHADOWS_DARK if dk else SHADOWS)
     return v
 
 
@@ -139,3 +148,74 @@ THEMES = [
         codeTheme=dict(dark="github-dark", light="github-light"),
     ),
 ]
+
+
+# Dark companions: same fonts, type scale and weights as the light theme, new palette.
+# Not inversions: each keeps its light sibling's hue family and temperature.
+# Mode: like the light packs, both variables.json blocks carry the one palette, so the
+# pack keeps its polarity whichever mode the dashboard is in; codeTheme follows suit.
+DARK = {
+    "signal": dict(
+        name="Signal Dark", emoji="⚫",
+        blurb="Near-black, crisp and neutral. Ink-black page, bright white text, one monochrome accent.",
+        pal=dict(bg="#0a0a0b", bg_accent="#131315", elevated="#161618", hover="#1f1f22",
+                 card="#111113", panel="#0e0e10", text="#e4e4e7", strong="#ffffff",
+                 muted="#a1a1a8", muted_strong="#c4c4ca", border="#232327",
+                 border_strong="#34343a", border_hover="#6b6b74",
+                 accent="#f4f4f5", accent_hover="#d4d4d8", accent_fg="#0a0a0b",
+                 ok="#4cc27a", warn="#e0a43a", danger="#f2706a", info="#4fb3dc", aim="#a78bfa",
+                 json=("#7aa2f7", "#f2877f", "#4cc27a", "#a78bfa")),
+        code="github-dark"),
+    "paper": dict(
+        name="Paper Dark", emoji="🕯",
+        blurb="Warm dark paper by lamplight. Umber page, parchment ink, copper accent, a serif reading face.",
+        pal=dict(bg="#1c1813", bg_accent="#252019", elevated="#2a241c", hover="#332c22",
+                 card="#231e17", panel="#201b15", text="#e6dcc8", strong="#fbf4e6",
+                 muted="#a89c85", muted_strong="#c7bba3", border="#3a3228",
+                 border_strong="#4d4334", border_hover="#7d6f58",
+                 accent="#e08a5c", accent_hover="#eba073", accent_fg="#1c1813",
+                 ok="#7fb985", warn="#e0b04a", danger="#f2907d", info="#6cb4cc", aim="#b995dc",
+                 json=("#e0a070", "#e8897a", "#8fc496", "#a99be0")),
+        code="one-dark-pro"),
+    "linen": dict(
+        name="Linen Dark", emoji="🌑",
+        blurb="Soft charcoal greige with a bright teal accent and a friendly humanist sans.",
+        pal=dict(bg="#1a1917", bg_accent="#232220", elevated="#292826", hover="#302e2b",
+                 card="#211f1d", panel="#1e1d1b", text="#e3e0d8", strong="#faf8f3",
+                 muted="#a09c92", muted_strong="#c2beb4", border="#34322e",
+                 border_strong="#46433d", border_hover="#78746a",
+                 accent="#4cc2bd", accent_hover="#6fd3ce", accent_fg="#0f1f1e",
+                 ok="#6fbd84", warn="#deac45", danger="#f48b82", info="#5bb8dc", aim="#b497e0",
+                 json=("#5fc5d4", "#e8905c", "#6fbd84", "#b497e0")),
+        code="one-dark-pro"),
+    "fog": dict(
+        name="Fog Dark", emoji="🌃",
+        blurb="Deep blue-slate, technical and clear. IBM Plex Sans and Mono with a bright cobalt accent.",
+        pal=dict(bg="#0f141b", bg_accent="#161d27", elevated="#1b232e", hover="#222c39",
+                 card="#131a23", panel="#111821", text="#dbe2ec", strong="#f5f8fc",
+                 muted="#94a1b4", muted_strong="#b8c3d3", border="#232d3a",
+                 border_strong="#344154", border_hover="#62728a",
+                 accent="#6b9bff", accent_hover="#8ab0ff", accent_fg="#0b1220",
+                 ok="#4fc27c", warn="#e3a94a", danger="#f27575", info="#4fb6e0", aim="#a98bf5",
+                 json=("#7aa7ff", "#f08a6e", "#3fc2b0", "#a98bf5")),
+        code="github-dark"),
+    "sage": dict(
+        name="Sage Dark", emoji="🌲",
+        blurb="Dark forest-tinted paper, bright leaf accent, rounded geometric DM Sans.",
+        pal=dict(bg="#121713", bg_accent="#1a211b", elevated="#1f2720", hover="#263028",
+                 card="#171d18", panel="#151b16", text="#dce5dc", strong="#f4f9f4",
+                 muted="#98a69a", muted_strong="#bccabd", border="#28322a",
+                 border_strong="#39463b", border_hover="#667a68",
+                 accent="#6fcb8a", accent_hover="#8bdba2", accent_fg="#0c1a10",
+                 ok="#6fcb8a", warn="#dfaa45", danger="#ef7b72", info="#5bb8dc", aim="#b497e0",
+                 json=("#6fcbb0", "#e8905c", "#6fcb8a", "#b497e0")),
+        code="github-dark"),
+}
+
+for _light in list(THEMES):
+    _key = _light["slug"].split("-")[0]
+    _d = DARK[_key]
+    THEMES.append(dict(
+        _light, slug=f"{_key}-dark", name=_d["name"], emoji=_d["emoji"], blurb=_d["blurb"],
+        pal=dict(_d["pal"], dark=True, status_fg="#0b0b0c"),
+        codeTheme=dict(dark=_d["code"], light=_d["code"])))

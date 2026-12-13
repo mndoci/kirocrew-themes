@@ -71,7 +71,8 @@ def main():
         (d / "styles" / "overrides.css").write_text(overrides(t["css"]))
         (d / "readme.md").write_text(f"# {t['name']}\n\n{t['blurb']}\n\nInspired by: {t['inspired']}.\n")
         (d / "LICENSE.txt").write_text(
-            f"Theme files (theme.json, variables.json, styles/overrides.css, readme.md): MIT License.\n\n"
+            f"Theme files (theme.json, variables.json, styles/overrides.css, readme.md):\n"
+            f"MIT License, Copyright (c) 2026 Deepak. Full text: LICENSE at the repository root.\n\n"
             f"Bundled fonts are licensed separately under the SIL Open Font License 1.1:\n\n"
             + "\n\n".join(lic_parts))
         print("built", t["slug"])
