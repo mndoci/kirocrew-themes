@@ -1,0 +1,37 @@
+{
+  "slug": "sage-light",
+  "name": "Sage Light",
+  "emoji": "🌿",
+  "level": 1,
+  "formatVersion": 1,
+  "codeTheme": {
+    "dark": "github-dark",
+    "light": "github-light"
+  },
+  "fonts": [
+    {
+      "family": "DM Sans",
+      "file": "dm-sans-400.woff2",
+      "weight": 400,
+      "role": "sans"
+    },
+    {
+      "family": "DM Sans",
+      "file": "dm-sans-500.woff2",
+      "weight": 500,
+      "role": "sans"
+    },
+    {
+      "family": "DM Sans",
+      "file": "dm-sans-600.woff2",
+      "weight": 600,
+      "role": "sans"
+    },
+    {
+      "family": "DM Mono",
+      "file": "dm-mono-400.woff2",
+      "weight": 400,
+      "role": "mono"
+    }
+  ]
+}

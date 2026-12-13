@@ -1,0 +1,37 @@
+{
+  "slug": "linen-light",
+  "name": "Linen Light",
+  "emoji": "🧵",
+  "level": 1,
+  "formatVersion": 1,
+  "codeTheme": {
+    "dark": "one-dark-pro",
+    "light": "one-light"
+  },
+  "fonts": [
+    {
+      "family": "Source Sans 3",
+      "file": "source-sans-3-400.woff2",
+      "weight": 400,
+      "role": "sans"
+    },
+    {
+      "family": "Source Sans 3",
+      "file": "source-sans-3-500.woff2",
+      "weight": 500,
+      "role": "sans"
+    },
+    {
+      "family": "Source Sans 3",
+      "file": "source-sans-3-600.woff2",
+      "weight": 600,
+      "role": "sans"
+    },
+    {
+      "family": "Source Code Pro",
+      "file": "source-code-pro-400.woff2",
+      "weight": 400,
+      "role": "mono"
+    }
+  ]
+}
